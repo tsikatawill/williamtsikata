@@ -11,9 +11,9 @@ export function Header() {
           </span>
         </div>
         <p className="mt-3 max-w-xl text-sm leading-relaxed text-[--color-text-secondary]">
-          Full-stack developer with a sharp frontend edge — combining
-          craftsmanship in React, Next.js, and TypeScript with real backend and
-          database experience.
+          Software developer focused on how things feel to use. I build software
+          that is clear, fast and enjoyable, and I sweat the small details that
+          turn a working product into an amazing experience.
         </p>
         <div className="mt-5 border-b-[0.5px] border-[--color-border-subtle]" />
       </div>
