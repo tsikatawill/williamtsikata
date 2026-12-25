@@ -8,7 +8,7 @@ const navItems = [
   { label: "Projects", href: "/" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
-  { label: "The other side", href: "/the-other-side" },
+  // { label: "The other side", href: "/the-other-side" },
 ];
 
 export const HomeNav = () => {
