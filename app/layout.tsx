@@ -22,29 +22,9 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-mono",
 });
 
+// Titles and descriptions come from Sanity, in app/(home)/layout.tsx
 export const metadata: Metadata = {
-  title: {
-    default: "William Tsikata — Software Developer",
-    template: "%s | William Tsikata",
-  },
-  description:
-    "Software developer building thoughtful, accessible web experiences. Explore my projects, blog, and get in touch.",
   metadataBase: new URL("https://williamtsikata.com"),
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    siteName: "William Tsikata",
-    title: "William Tsikata — Software Developer",
-    description:
-      "Software developer building thoughtful, accessible web experiences. Explore my projects, blog, and get in touch.",
-  },
-  twitter: {
-    card: "summary_large_image",
-    creator: "@dev_willman",
-    title: "William Tsikata — Software Developer",
-    description:
-      "Software developer building thoughtful, accessible web experiences.",
-  },
   robots: {
     index: true,
     follow: true,

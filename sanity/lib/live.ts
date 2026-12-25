@@ -6,4 +6,10 @@ import { client } from './client'
 
 export const { sanityFetch, SanityLive } = defineLive({
   client,
+  // Open tabs update live. This covers edits published while nobody is on the
+  // site, which would otherwise stay cached until the next deploy.
+  fetchOptions: { revalidate: 60 },
+  // Only published content is shown, so no tokens are needed.
+  serverToken: false,
+  browserToken: false,
 });

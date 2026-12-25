@@ -1,17 +1,18 @@
 "use client";
 
+import type { SITE_SETTINGS_QUERYResult } from "@/sanity.types";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Tabs, TabsList, TabsTrigger } from "./ui/tabs";
 
-const navItems = [
-  { label: "Projects", href: "/" },
-  { label: "Blog", href: "/blog" },
-  { label: "Contact", href: "/contact" },
-  // { label: "The other side", href: "/the-other-side" },
-];
+type Labels = NonNullable<SITE_SETTINGS_QUERYResult>["navigation"];
 
-export const HomeNav = () => {
+export const HomeNav = ({ labels }: { labels: Labels }) => {
+  const navItems = [
+    { label: labels.projects, href: "/" },
+    { label: labels.blog, href: "/blog" },
+    { label: labels.contact, href: "/contact" },
+  ];
   const pathname = usePathname();
 
   return (

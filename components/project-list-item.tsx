@@ -1,7 +1,9 @@
 import { ExternalLink, Github } from "lucide-react";
 
-import type { Project } from "@/types/project";
+import type { PROJECTS_PAGE_QUERYResult } from "@/sanity.types";
 import Link from "next/link";
+
+type Project = PROJECTS_PAGE_QUERYResult["projects"][number];
 
 export function ProjectListItem({ project }: { project: Project }) {
   return (
@@ -15,24 +17,28 @@ export function ProjectListItem({ project }: { project: Project }) {
         </p>
       </div>
       <div className="flex shrink-0 items-center gap-1">
-        <Link
-          href={project.previewUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-muted-foreground hover:bg-muted hover:text-foreground rounded-md p-1.5 transition-colors"
-          aria-label={`Preview ${project.title}`}
-        >
-          <ExternalLink className="size-4" />
-        </Link>
-        <Link
-          href={project.githubUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-muted-foreground hover:bg-muted hover:text-foreground rounded-md p-1.5 transition-colors"
-          aria-label={`GitHub repo for ${project.title}`}
-        >
-          <Github className="size-4" />
-        </Link>
+        {project.previewUrl && (
+          <Link
+            href={project.previewUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-muted-foreground hover:bg-muted hover:text-foreground rounded-md p-1.5 transition-colors"
+            aria-label={`Preview ${project.title}`}
+          >
+            <ExternalLink className="size-4" />
+          </Link>
+        )}
+        {project.githubUrl && (
+          <Link
+            href={project.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-muted-foreground hover:bg-muted hover:text-foreground rounded-md p-1.5 transition-colors"
+            aria-label={`GitHub repo for ${project.title}`}
+          >
+            <Github className="size-4" />
+          </Link>
+        )}
       </div>
     </div>
   );

@@ -1,17 +1,20 @@
-import { messageMediums } from "@/data/message-mediums";
+import { PlatformIcon } from "@/components/platform-icon";
+import type { CONTACT_PAGE_QUERYResult } from "@/sanity.types";
 
-export const MessageMediums = () => {
+type Links = NonNullable<CONTACT_PAGE_QUERYResult>["links"];
+
+export const MessageMediums = ({ links }: { links: Links }) => {
   return (
     <div className="space-y-4">
-      {messageMediums.map((item) => (
+      {links?.map((link) => (
         <a
-          key={item.link}
-          href={item.link}
+          key={link._id}
+          href={link.url}
           className="bg-muted group flex items-center gap-4 rounded-lg p-6"
         >
-          {item.icon}
+          <PlatformIcon platform={link.platform} />
           <span className="text-muted-foreground flex-1 leading-0 group-hover:text-white sm:text-lg">
-            {item.label}
+            {link.label}
           </span>
         </a>
       ))}

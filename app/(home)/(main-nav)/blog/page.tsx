@@ -1,17 +1,15 @@
 import { BlogList } from "@/components/blog-list";
-import type { Metadata } from "next";
+import { getPageMetadata } from "@/lib/metadata";
+import { sanityFetch } from "@/sanity/lib/live";
+import { BLOG_PAGE_QUERY } from "@/sanity/lib/queries";
 
-export const metadata: Metadata = {
-  title: "Blog",
-  description:
-    "Thoughts on web development, design systems, accessibility, and the tools I use to build for the web.",
-  openGraph: {
-    title: "Blog | William Tsikata",
-    description:
-      "Thoughts on web development, design systems, accessibility, and the tools I use to build for the web.",
-  },
-};
+export async function generateMetadata() {
+  const { data } = await sanityFetch({ query: BLOG_PAGE_QUERY });
+  return getPageMetadata(data.page?.seo);
+}
 
-export default function Blog() {
-  return <BlogList />;
+export default async function Blog() {
+  const { data } = await sanityFetch({ query: BLOG_PAGE_QUERY });
+
+  return <BlogList {...data} />;
 }

@@ -1,26 +1,23 @@
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
-import type { BlogPost } from "@/types/blog-post";
+import { formatDate, getReadTime } from "@/lib/blog";
+import type { BLOG_PAGE_QUERYResult } from "@/sanity.types";
 
-function formatDate(dateString: string) {
-  return new Date(dateString).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
-}
+type Post = BLOG_PAGE_QUERYResult["posts"][number];
 
-export function BlogPostItem({ post }: { post: BlogPost }) {
+export function BlogPostItem({ post }: { post: Post }) {
   return (
     <Link
       href={`/blog/${post.slug}`}
       className="group border-border hover:bg-muted/50 flex flex-col gap-2 border-b px-2 py-5 transition-colors"
     >
       <div className="text-muted-foreground flex items-center gap-3 text-xs">
-        <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+        <time dateTime={post.publishedAt}>
+          {formatDate(post.publishedAt, "short")}
+        </time>
         <span aria-hidden="true">&middot;</span>
-        <span>{post.readTime} min read</span>
+        <span>{getReadTime(post.characters)} min read</span>
       </div>
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0 flex-1">

@@ -3,14 +3,15 @@
 import { Hammer, LayoutGrid, List } from "lucide-react";
 import { useEffect, useState } from "react";
 
+import { EmptyState } from "@/components/empty-state";
 import { ProjectCard } from "@/components/project-card";
 import { ProjectListItem } from "@/components/project-list-item";
 import { Button } from "@/components/ui/button";
-import { projects } from "@/data/projects";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { cn } from "@/lib/utils";
+import type { PROJECTS_PAGE_QUERYResult } from "@/sanity.types";
 
-export function ProjectsSection() {
+export function ProjectsSection({ page, projects }: PROJECTS_PAGE_QUERYResult) {
   const isMobile = useIsMobile();
   const [view, setView] = useState<"grid" | "list">("grid");
 
@@ -19,20 +20,7 @@ export function ProjectsSection() {
   }, [isMobile]);
 
   if (projects.length === 0) {
-    return (
-      <section className="py-6">
-        <div className="border-border bg-muted/30 flex flex-col items-center justify-center rounded-lg border py-16 text-center">
-          <Hammer className="text-muted-foreground mb-3 size-8" />
-          <p className="font-heading text-foreground text-lg font-semibold">
-            Cooking up some new projects
-          </p>
-          <p className="text-muted-foreground mt-1 text-sm">
-            I&apos;m working on something exciting. <br />
-            Check back later!
-          </p>
-        </div>
-      </section>
-    );
+    return <EmptyState icon={Hammer} content={page?.emptyState} />;
   }
 
   return (
@@ -75,13 +63,13 @@ export function ProjectsSection() {
       {view === "grid" ? (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
           {projects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
+            <ProjectCard key={project._id} project={project} />
           ))}
         </div>
       ) : (
         <div className="flex flex-col">
           {projects.map((project) => (
-            <ProjectListItem key={project.id} project={project} />
+            <ProjectListItem key={project._id} project={project} />
           ))}
         </div>
       )}
