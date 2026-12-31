@@ -12,7 +12,7 @@ export function ProjectListItem({ project }: { project: Project }) {
         <h3 className="font-heading text-foreground font-semibold">
           {project.title}
         </h3>
-        <p className="text-muted-foreground min-w-0 text-sm">
+        <p className="text-muted-foreground line-clamp-2 min-w-0 text-sm">
           {project.description}
         </p>
       </div>

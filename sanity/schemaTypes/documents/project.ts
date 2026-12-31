@@ -15,13 +15,19 @@ export const project = defineType({
     defineField({
       name: "description",
       type: "text",
-      rows: 3,
-      validation: (rule) => rule.required(),
+      rows: 2,
+      description: "One short sentence. The site cuts it off after two lines.",
+      validation: (rule) => [
+        rule.required(),
+        rule
+          .max(90)
+          .warning("Keep it under 90 characters so it isn't cut off."),
+      ],
     }),
     defineField({
       name: "image",
       type: "image",
-      description: "Shown as a square in the grid view.",
+      description: "Shown at 1200 × 630 in the grid view.",
       options: { hotspot: true },
       validation: (rule) => rule.required().assetRequired(),
       fields: [

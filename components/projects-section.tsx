@@ -61,7 +61,7 @@ export function ProjectsSection({ page, projects }: PROJECTS_PAGE_QUERYResult) {
       </div>
 
       {view === "grid" ? (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
           {projects.map((project) => (
             <ProjectCard key={project._id} project={project} />
           ))}
